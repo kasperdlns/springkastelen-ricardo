@@ -58,6 +58,3 @@ form.addEventListener("submit", async (e) => {
     status.textContent = "Er ging iets mis. Probeer opnieuw of mail ons rechtstreeks.";
   }
 });
-
-// ---------- Jaartal in de footer ----------
-document.querySelector("#jaar").textContent = new Date().getFullYear();

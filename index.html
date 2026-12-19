@@ -8,7 +8,7 @@
   <link rel="icon" href="Media/logo/360126568_115092344988990_1180618030249334137_n.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Mina:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -27,7 +27,7 @@
       <nav class="nav" id="nav">
         <a href="#aanbod" class="nav__link">Aanbod</a>
         <a href="#contact" class="nav__link">Contact</a>
-        <a href="#contact" class="btn btn--orange">Reserveer</a>
+        <a href="#contact" class="btn">Reserveer</a>
       </nav>
     </div>
   </header>
@@ -38,13 +38,9 @@
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__text">
-          <p class="tag">Springkastelen te huur in Lebbeke</p>
+          <p class="tag">Springkastelen in Lebbeke</p>
           <h1 class="hero__title">Springkastelen <span>Ricardo</span></h1>
           <p class="hero__intro">Ontdek ons assortiment van unieke springkastelen. Te huur per dag of per weekend.</p>
-          <div class="hero__buttons">
-            <a href="#aanbod" class="btn btn--orange">Bekijk het aanbod</a>
-            <a href="#contact" class="btn btn--white">Contacteer ons</a>
-          </div>
         </div>
         <div class="hero__image">
           <img src="Media/foto's/481064078_492849520546602_2080206279913548553_n.jpg" alt="De springkastelen van Ricardo opgesteld in een tuin">
@@ -56,8 +52,7 @@
     <section class="aanbod" id="aanbod">
       <div class="container">
         <div class="section-title">
-          <h2>Ons aanbod</h2>
-          <p>Prijzen per dag of per weekend.</p>
+          <h2>Aanbod</h2>
         </div>
 
         <div class="cards">
@@ -76,7 +71,7 @@
                 <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
                 <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
               </dl>
-              <a href="#contact" class="btn btn--orange btn--full" data-kasteel="[Naam combo]">Vraag beschikbaarheid</a>
+              <a href="#contact" class="btn btn--full" data-kasteel="[Naam combo]">Vraag beschikbaarheid</a>
             </div>
           </article>
 
@@ -94,7 +89,7 @@
                 <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
                 <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
               </dl>
-              <a href="#contact" class="btn btn--orange btn--full" data-kasteel="[Naam dino]">Vraag beschikbaarheid</a>
+              <a href="#contact" class="btn btn--full" data-kasteel="[Naam dino]">Vraag beschikbaarheid</a>
             </div>
           </article>
 
@@ -112,7 +107,7 @@
                 <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
                 <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
               </dl>
-              <a href="#contact" class="btn btn--orange btn--full" data-kasteel="[Naam eenhoorn]">Vraag beschikbaarheid</a>
+              <a href="#contact" class="btn btn--full" data-kasteel="[Naam eenhoorn]">Vraag beschikbaarheid</a>
             </div>
           </article>
 
@@ -130,7 +125,7 @@
                 <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
                 <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
               </dl>
-              <a href="#contact" class="btn btn--orange btn--full" data-kasteel="[Kasteel 4]">Vraag beschikbaarheid</a>
+              <a href="#contact" class="btn btn--full" data-kasteel="[Kasteel 4]">Vraag beschikbaarheid</a>
             </div>
           </article>
 
@@ -170,12 +165,8 @@
           <!-- Formspree: vervang JOUW-FORM-ID door de code uit je Formspree-account -->
           <form class="form" id="contact-form" action="https://formspree.io/f/mljbnpoz" method="POST">
             <div class="form__field">
-              <label for="naam">Naam</label>
-              <input type="text" id="naam" name="naam" placeholder="Je naam" required>
-            </div>
-            <div class="form__field">
               <label for="email">E-mail</label>
-              <input type="email" id="email" name="email" placeholder="naam@voorbeeld.be" required>
+              <input type="email" id="email" name="email" placeholder="Naam@voorbeeld.be" required>
             </div>
             <div class="form__field">
               <label for="datum">Datum van je feest <span class="optioneel">(optioneel)</span></label>
@@ -192,10 +183,10 @@
               </select>
             </div>
             <div class="form__field">
-              <label for="bericht">Bericht</label>
-              <textarea id="bericht" name="bericht" rows="4" placeholder="Vertel ons iets meer over je feest"></textarea>
+              <label for="bericht">bericht</label>
+              <textarea id="bericht" name="bericht" rows="4" placeholder="Vertel ons iets meer"></textarea>
             </div>
-            <button type="submit" class="btn btn--orange btn--full">Verstuur aanvraag</button>
+            <button type="submit" class="btn btn--full">Verzenden</button>
             <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -207,7 +198,7 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer__inner">
-      <p><strong>&copy; <span id="jaar">2026</span> Springkastelen Ricardo</strong></p>
+      <p><strong>&copy; Springkastelen Ricardo</strong></p>
       <nav class="footer__links">
         <a href="#aanbod">Aanbod</a>
         <a href="#contact">Contact</a>
