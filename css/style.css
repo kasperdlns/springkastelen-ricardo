@@ -415,12 +415,24 @@ h1, h2, h3 {
 
   /* Compacte kaart op gsm */
   .card { gap: 12px; padding: 12px; }
-  .card__img { height: 140px; border-width: 2px; border-radius: 12px; }
+  .card__img { height: auto; aspect-ratio: 4 / 3; border-width: 2px; border-radius: 12px; }
   .card__body { gap: 10px; }
   .card__title { font-size: 1.25rem; }
   .card__prices { flex-direction: row; flex-wrap: nowrap; gap: 8px; }
   .price { padding: 2px 12px; font-size: .875rem; white-space: nowrap; }
-  .card__specs { gap: 2px; font-size: .875rem; }
+  /* Specs op één regel: labels alleen voor schermlezers, waarden gescheiden door een punt */
+  .card__specs { flex-direction: row; flex-wrap: wrap; gap: 0; font-size: .875rem; }
+  .card__specs div { display: inline-flex; gap: 0; }
+  .card__specs dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .card__specs dd { text-align: left; }
+  .card__specs div + div dd::before { content: "\00B7"; margin: 0 6px; font-weight: 400; color: var(--grijs); }
   .card .btn { margin-top: 2px; padding: 6px 8px; font-size: .9375rem; }
   .contact { padding: 16px 0; }
   .contact__card { padding: 32px 20px; border-radius: 32px; }
