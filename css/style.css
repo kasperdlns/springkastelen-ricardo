@@ -196,7 +196,7 @@ h1, h2, h3 {
   width: 100%;
   height: 152px;
   object-fit: cover;
-  object-position: center;
+  object-position: center var(--foto-pos, 50%);
   border: var(--rand);
   border-radius: 16px;
 }
