@@ -56,10 +56,25 @@
           <h2>Aanbod</h2>
         </div>
 
+        <!-- Beschikbaarheid: datum kiezen -->
+        <div class="filter" id="filter">
+          <p class="filter__title" id="filter-titel">Wanneer is je feest?</p>
+          <div class="toggle" role="group" aria-labelledby="filter-titel">
+            <button type="button" class="toggle__btn is-actief" data-modus="dag" aria-pressed="true">1 dag</button>
+            <button type="button" class="toggle__btn" data-modus="weekend" aria-pressed="false">Weekend</button>
+          </div>
+          <label class="filter__datum">
+            <span class="sr-only">Datum van je feest</span>
+            <input type="date" id="filter-datum">
+          </label>
+          <button type="button" class="filter__wis" id="filter-wis" hidden>Wis datum</button>
+          <p class="filter__info" id="filter-info" aria-live="polite"></p>
+        </div>
+
         <div class="cards">
 
           <!-- Kaart 1 -->
-          <article class="card">
+          <article class="card" data-id="kasteel-1">
             <img class="card__img" src="Media/foto's/481064078_492849520546602_2080206279913548553_n.jpg" alt="Jungle-combo springkasteel" loading="lazy">
             <div class="card__body">
               <h3 class="card__title">[Naam combo]</h3>
@@ -73,11 +88,12 @@
                 <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
               </dl>
               <a href="#contact" class="btn btn--full" data-kasteel="[Naam combo]">Vraag beschikbaarheid</a>
+              <button type="button" class="card__kalender" data-kalender>Bekijk kalender</button>
             </div>
           </article>
 
           <!-- Kaart 2 -->
-          <article class="card">
+          <article class="card" data-id="kasteel-2">
             <img class="card__img card__img--bottom" src="Media/foto's/898420603_990649224099960_4502311690584661920_n.avif.jpeg" alt="Dino springkasteel" loading="lazy">
             <div class="card__body">
               <h3 class="card__title">[Naam dino]</h3>
@@ -91,11 +107,12 @@
                 <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
               </dl>
               <a href="#contact" class="btn btn--full" data-kasteel="[Naam dino]">Vraag beschikbaarheid</a>
+              <button type="button" class="card__kalender" data-kalender>Bekijk kalender</button>
             </div>
           </article>
 
           <!-- Kaart 3 -->
-          <article class="card">
+          <article class="card" data-id="kasteel-3">
             <img class="card__img card__img--bottom" src="Media/foto's/487136412_512033095294911_1763039977190846956_n.jpg" alt="Eenhoorn springkasteel" loading="lazy">
             <div class="card__body">
               <h3 class="card__title">[Naam eenhoorn]</h3>
@@ -109,11 +126,12 @@
                 <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
               </dl>
               <a href="#contact" class="btn btn--full" data-kasteel="[Naam eenhoorn]">Vraag beschikbaarheid</a>
+              <button type="button" class="card__kalender" data-kalender>Bekijk kalender</button>
             </div>
           </article>
 
           <!-- Kaart 4 -->
-          <article class="card">
+          <article class="card" data-id="kasteel-4">
             <div class="card__img card__img--empty">[foto kasteel 4]</div>
             <div class="card__body">
               <h3 class="card__title">[Kasteel 4]</h3>
@@ -127,11 +145,12 @@
                 <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
               </dl>
               <a href="#contact" class="btn btn--full" data-kasteel="[Kasteel 4]">Vraag beschikbaarheid</a>
+              <button type="button" class="card__kalender" data-kalender>Bekijk kalender</button>
             </div>
           </article>
 
           <!-- Kaart 5 -->
-          <article class="card">
+          <article class="card" data-id="kasteel-5">
             <div class="card__img card__img--empty">[foto kasteel 5]</div>
             <div class="card__body">
               <h3 class="card__title">[Kasteel 5]</h3>
@@ -145,11 +164,12 @@
                 <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
               </dl>
               <a href="#contact" class="btn btn--full" data-kasteel="[Kasteel 5]">Vraag beschikbaarheid</a>
+              <button type="button" class="card__kalender" data-kalender>Bekijk kalender</button>
             </div>
           </article>
 
           <!-- Kaart 6 -->
-          <article class="card">
+          <article class="card" data-id="kasteel-6">
             <div class="card__img card__img--empty">[foto kasteel 6]</div>
             <div class="card__body">
               <h3 class="card__title">[Kasteel 6]</h3>
@@ -163,6 +183,7 @@
                 <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
               </dl>
               <a href="#contact" class="btn btn--full" data-kasteel="[Kasteel 6]">Vraag beschikbaarheid</a>
+              <button type="button" class="card__kalender" data-kalender>Bekijk kalender</button>
             </div>
           </article>
 
@@ -247,6 +268,29 @@
     <p class="footer__credit">Website door <a href="https://www.linkedin.com/in/kasper-daelemans-875b2b1a0/" target="_blank" rel="noopener">Kasper Daelemans</a></p>
   </footer>
 
+  <!-- Pop-up: kalender per springkasteel -->
+  <dialog class="kalender" id="kalender" aria-labelledby="kalender-titel">
+    <div class="kalender__kop">
+      <h3 class="kalender__titel" id="kalender-titel">Springkasteel</h3>
+      <button type="button" class="kalender__sluit" data-sluit aria-label="Kalender sluiten">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="kalender__nav">
+      <button type="button" class="kalender__pijl" data-maand="-1" aria-label="Vorige maand">&lsaquo;</button>
+      <p class="kalender__maand" id="kalender-maand" aria-live="polite"></p>
+      <button type="button" class="kalender__pijl" data-maand="1" aria-label="Volgende maand">&rsaquo;</button>
+    </div>
+    <div class="kalender__raster" id="kalender-raster"></div>
+    <ul class="kalender__legende">
+      <li><span class="vakje vakje--vrij"></span>Vrij</li>
+      <li><span class="vakje vakje--bezet"></span>Bezet</li>
+      <li><span class="vakje vakje--gekozen"></span>Gekozen</li>
+    </ul>
+    <a href="#contact" class="btn btn--full" id="kalender-cta">Vraag beschikbaarheid</a>
+  </dialog>
+
+  <script src="js/beschikbaarheid.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
