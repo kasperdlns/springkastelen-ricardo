@@ -299,6 +299,8 @@ h1, h2, h3 {
 }
 .filter__datum input:focus { outline: 3px solid var(--geel); outline-offset: 1px; }
 
+.filter__zoek { min-height: 48px; padding: 8px 24px; }
+
 .filter__wis {
   padding: 0;
   font: inherit;
@@ -612,6 +614,7 @@ h1, h2, h3 {
   .toggle__btn { flex: 1; font-size: 1rem; }
   .filter__datum { flex: 1 1 100%; }
   .filter__datum input { width: 100%; min-width: 0; }
+  .filter__zoek { flex: 1 1 100%; }
   .card__badge { top: 22px; left: 22px; }
   .kalender { padding: 20px; border-radius: 24px; }
 

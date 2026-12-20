@@ -137,9 +137,22 @@ function updateKaarten() {
   }
 }
 
-filterDatum.addEventListener("change", () => {
+// Zoeken: pas bij klik op de knop (of Enter in het datumveld) de kaarten bijwerken
+const filterZoek = document.querySelector("#filter-zoek");
+
+function zoek() {
+  if (!filterDatum.value) {
+    filterInfo.textContent = "Kies eerst een datum.";
+    filterDatum.focus();
+    return;
+  }
   gekozenDatum = filterDatum.value;
   updateKaarten();
+}
+
+filterZoek.addEventListener("click", zoek);
+filterDatum.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") zoek();
 });
 
 toggleBtns.forEach((btn) => {
