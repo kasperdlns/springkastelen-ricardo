@@ -292,7 +292,7 @@ h1, h2, h3 {
 }
 
 .card__img {
-  flex: 0 0 44%;
+  flex: 0 0 40%;
   min-width: 0;
   height: 220px;
   object-fit: cover;
@@ -334,11 +334,19 @@ h1, h2, h3 {
 }
 .price--day { color: var(--wit); background: var(--oranje); }
 
-.card__specs { margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: .9375rem; }
-.card__specs dt { white-space: nowrap; }
-.card__specs div { display: flex; justify-content: space-between; gap: 8px; }
-.card__specs dt { color: var(--grijs); }
-.card__specs dd { margin: 0; text-align: right; white-space: nowrap; }
+/* Specs op één regel: labels alleen voor schermlezers, waarden gescheiden door een punt */
+.card__specs { margin: 0; display: flex; flex-wrap: wrap; row-gap: 2px; font-size: .875rem; color: var(--grijs); }
+.card__specs div { display: inline-flex; }
+.card__specs dt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.card__specs dd { margin: 0; white-space: nowrap; }
+.card__specs div + div dd::before { content: "\00B7"; margin: 0 6px; }
 
 /* ---------- Beschikbaarheid: status op de kaarten ---------- */
 .card__badge {
