@@ -12,8 +12,8 @@
   --wit: #FFFFFF;
   --grijs: #5C5C5C;
 
-  --rand: 3px solid var(--inkt);
-  --rand-dik: 5px solid var(--inkt);
+  --rand: 2px solid var(--inkt);
+  --rand-dik: 3px solid var(--inkt);
 
   --font-h1: "Fredoka One", system-ui, sans-serif;
   --font-titel: "Mina", system-ui, sans-serif;
@@ -72,7 +72,7 @@ h1, h2, h3 {
   color: var(--creme);
   text-decoration: none;
   background: var(--oranje);
-  border: 2px solid var(--oranje);
+  border: 1.5px solid var(--oranje);
   border-radius: 48px;
   cursor: pointer;
   transition: background-color .15s, color .15s;
@@ -219,7 +219,7 @@ h1, h2, h3 {
   display: inline-flex;
   padding: 0;
   background: var(--wit);
-  border: 2px solid var(--inkt);
+  border: 1.5px solid var(--inkt);
   border-radius: 999px;
 }
 .toggle__btn {
@@ -246,7 +246,7 @@ h1, h2, h3 {
   font-weight: 700;
   color: var(--inkt);
   background: var(--wit);
-  border: 2px solid var(--inkt);
+  border: 1.5px solid var(--inkt);
   border-radius: 46px;
 }
 .filter__datum input:focus { outline: 3px solid var(--geel); outline-offset: 1px; }
@@ -329,7 +329,7 @@ h1, h2, h3 {
   white-space: nowrap;
   color: var(--inkt);
   background: var(--creme);
-  border: 2px solid var(--inkt);
+  border: 1.5px solid var(--inkt);
   border-radius: 40px;
 }
 .price--day { color: var(--wit); background: var(--oranje); }
@@ -358,7 +358,7 @@ h1, h2, h3 {
   font-weight: 700;
   color: var(--wit);
   background: var(--groen);
-  border: 2px solid var(--creme);
+  border: 1.5px solid var(--creme);
   border-radius: 999px;
 }
 .card.is-bezet .card__badge { background: var(--inkt); }
@@ -394,7 +394,7 @@ h1, h2, h3 {
   height: 36px;
   padding: 0;
   background: var(--wit);
-  border: 2px solid var(--inkt);
+  border: 1.5px solid var(--inkt);
   border-radius: 50%;
   cursor: pointer;
 }
@@ -457,7 +457,7 @@ h1, h2, h3 {
   background: var(--creme);
   border: var(--rand);
   border-radius: 32px;
-  box-shadow: 0 8px 0 var(--inkt);
+  box-shadow: 0 5px 0 var(--inkt);
 }
 
 .contact__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
@@ -476,7 +476,7 @@ h1, h2, h3 {
   width: 40px;
   height: 40px;
   background: var(--geel);
-  border: 2px solid var(--inkt);
+  border: 1.5px solid var(--inkt);
   border-radius: 50%;
 }
 .icon svg {
@@ -502,7 +502,7 @@ h1, h2, h3 {
   font: inherit;
   color: var(--inkt);
   background: var(--creme);
-  border: 2px solid var(--inkt);
+  border: 1.5px solid var(--inkt);
   border-radius: 12px;
 }
 .form textarea { resize: vertical; height: 96px; }
@@ -668,7 +668,7 @@ h1, h2, h3 {
   :root { --marge: 16px; --sectie: 56px; }
   html { scroll-padding-top: 90px; }
   .header { margin-top: 16px; top: 8px; }
-  .header__inner { border-width: 3px; }
+  .header__inner { border-width: 2px; }
   .header__logo img { height: 40px; }
 
   .hero { gap: 16px; padding-top: 28px; padding-bottom: 24px; }
@@ -699,7 +699,7 @@ h1, h2, h3 {
   .contact__info h2 { font-size: 1.5rem; }
   .contact__list li { font-size: 1rem; }
 
-  .footer { border-width: 3px; padding: 16px; }
+  .footer { border-width: 2px; padding: 16px; }
   .footer__inner { flex-direction: column; align-items: center; text-align: center; }
   .footer__links { width: auto; align-items: center; }
   .footer__copy { width: auto; }
