@@ -98,9 +98,11 @@ function updateKaarten() {
 
     kaart.classList.remove("is-vrij", "is-bezet");
     prijzen.forEach((p) => p.classList.remove("is-actief"));
-    knop.textContent = "Vraag beschikbaarheid";
-    knop.removeAttribute("aria-disabled");
-    knop.removeAttribute("tabindex");
+    if (knop) {
+      knop.textContent = "Vraag beschikbaarheid";
+      knop.removeAttribute("aria-disabled");
+      knop.removeAttribute("tabindex");
+    }
 
     if (!dagen.length) {
       if (badge) badge.remove();
@@ -117,9 +119,11 @@ function updateKaarten() {
     kaart.classList.add(bezet ? "is-bezet" : "is-vrij");
 
     if (bezet) {
-      knop.textContent = "Niet vrij op deze datum";
-      knop.setAttribute("aria-disabled", "true");
-      knop.setAttribute("tabindex", "-1");
+      if (knop) {
+        knop.textContent = "Niet vrij op deze datum";
+        knop.setAttribute("aria-disabled", "true");
+        knop.setAttribute("tabindex", "-1");
+      }
     } else {
       vrij++;
       // Dagprijs of weekendprijs laten oplichten

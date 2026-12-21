@@ -15,9 +15,9 @@
 
   <!-- HEADER -->
   <header class="header">
-    <div class="container header__inner">
+    <div class="header__inner">
       <a href="#top" class="header__logo" aria-label="Springkastelen Ricardo, naar boven">
-        <img src="Media/logo/360126568_115092344988990_1180618030249334137_n.jpg" alt="Logo Springkastelen Ricardo" width="96" height="96">
+        <img src="Media/logo/logo-woordmerk.svg" alt="Logo Springkastelen Ricardo" width="276" height="88">
       </a>
 
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu openen">
@@ -36,221 +36,220 @@
 
     <!-- HERO -->
     <section class="hero">
-      <div class="container hero__inner">
-        <div class="hero__text">
-          <p class="tag">Springkastelen in Lebbeke</p>
-          <h1 class="hero__title">Springkastelen <span>Ricardo</span></h1>
-          <p class="hero__intro">Ontdek ons assortiment van unieke springkastelen. Te huur per dag of per weekend.</p>
-          <a href="#contact" class="btn hero__btn">Contacteer ons</a>
-        </div>
-        <div class="hero__image">
-          <img src="Media/foto's/481064078_492849520546602_2080206279913548553_n.jpg" alt="De springkastelen van Ricardo opgesteld in een tuin">
-        </div>
+      <figure class="hero__foto">
+        <img src="Media/springkastelen/hawaii.jpg" alt="Springkasteel Hawaii in een tuin" width="900" height="1200">
+        <figcaption>Springkasteel Hawaii, €135 /dag of €195 /weekend</figcaption>
+      </figure>
+
+      <div class="hero__text">
+        <h1 class="hero__title">Springkastelen <span>Ricardo</span></h1>
+        <p class="hero__intro">Organiseer je een verjaardag, communiefeest of buurtfeest? Met een springkasteel is urenlang speelplezier gegarandeerd voor de kleintjes. Bekijk ons assortiment dat bestaat uit zes springkastelen, en contacteer ons zeker bij vragen of interesse!</p>
+        <a href="#contact" class="btn btn--outline">Reserveer</a>
+      </div>
+
+      <div class="hero__collage" aria-hidden="true">
+        <img class="hero__collage-groot" src="Media/springkastelen/hawaii-binnen.jpg" alt="" loading="lazy">
+        <img class="hero__collage-klein" src="Media/springkastelen/jungle-detail.jpg" alt="" loading="lazy">
       </div>
     </section>
 
     <!-- AANBOD -->
     <section class="aanbod" id="aanbod">
-      <div class="container">
-        <div class="section-title">
-          <h2>Aanbod</h2>
-        </div>
+      <div class="section-title">
+        <h2>Aanbod</h2>
+        <p>Hieronder vind je een overzicht van onze springkastelen. Alle springkastelen worden geleverd met drie matten per springkasteel en kabels.</p>
+      </div>
 
-        <!-- Beschikbaarheid: datum kiezen -->
-        <div class="filter" id="filter">
-          <p class="filter__title" id="filter-titel">Wanneer is je feest?</p>
-          <div class="toggle" role="group" aria-labelledby="filter-titel">
-            <button type="button" class="toggle__btn is-actief" data-modus="dag" aria-pressed="true">1 dag</button>
-            <button type="button" class="toggle__btn" data-modus="weekend" aria-pressed="false">Weekend</button>
-          </div>
+      <!-- Beschikbaarheid: datum kiezen -->
+      <div class="filter" id="filter">
+        <p class="filter__title" id="filter-titel">Wanneer is je feest?</p>
+        <div class="toggle" role="group" aria-labelledby="filter-titel">
+          <button type="button" class="toggle__btn is-actief" data-modus="dag" aria-pressed="true">1 dag</button>
+          <button type="button" class="toggle__btn" data-modus="weekend" aria-pressed="false">Weekend</button>
+        </div>
+        <div class="filter__datumblok">
           <label class="filter__datum">
             <span class="sr-only">Datum van je feest</span>
             <input type="date" id="filter-datum">
           </label>
-          <button type="button" class="btn filter__zoek" id="filter-zoek">Zoeken</button>
           <button type="button" class="filter__wis" id="filter-wis" hidden>Wis datum</button>
-          <p class="filter__info" id="filter-info" aria-live="polite"></p>
         </div>
+        <button type="button" class="btn filter__zoek" id="filter-zoek">Zoeken</button>
+        <p class="filter__info" id="filter-info" aria-live="polite"></p>
+      </div>
 
-        <div class="cards">
-
+      <div class="cards">
           <!-- Kaart 1 -->
           <article class="card" data-id="kasteel-1">
             <img class="card__img" style="--foto-pos: 40%" src="Media/springkastelen/jungle.jpg" alt="Jungle springkasteel met glijbaan en obstakels" loading="lazy">
             <div class="card__body">
               <h3 class="card__title">Jungle</h3>
-              <div class="card__prices">
-                <span class="price price--day">€135 / dag</span>
-                <span class="price">€195 / weekend</span>
+              <div class="card__info">
+                <div class="card__prices">
+                  <span class="price price--day">€135/dag</span>
+                  <span class="price price--weekend">€195/weekend</span>
+                </div>
+                <dl class="card__specs">
+                  <div><dt>Afmetingen</dt><dd>5,5 x 5 x 3,9 m</dd></div>
+                  <div><dt>Max. aantal kinderen</dt><dd>[aantal]</dd></div>
+                  <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
+                </dl>
               </div>
-              <dl class="card__specs">
-                <div><dt>Afmetingen</dt><dd>5,5 x 5 x 3,9 m</dd></div>
-                <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
-                <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
-              </dl>
-              <a href="#contact" class="btn btn--full" data-kasteel="Jungle">Vraag beschikbaarheid</a>
-              <button type="button" class="card__kalender" data-kalender>Bekijk kalender</button>
             </div>
           </article>
-
           <!-- Kaart 2 -->
           <article class="card" data-id="kasteel-2">
             <img class="card__img" style="--foto-pos: 40%" src="Media/springkastelen/hawaii.jpg" alt="Hawaii springkasteel met glijbaan en obstakels" loading="lazy">
             <div class="card__body">
               <h3 class="card__title">Hawaii</h3>
-              <div class="card__prices">
-                <span class="price price--day">€135 / dag</span>
-                <span class="price">€195 / weekend</span>
+              <div class="card__info">
+                <div class="card__prices">
+                  <span class="price price--day">€135/dag</span>
+                  <span class="price price--weekend">€195/weekend</span>
+                </div>
+                <dl class="card__specs">
+                  <div><dt>Afmetingen</dt><dd>5,5 x 5 x 3,9 m</dd></div>
+                  <div><dt>Max. aantal kinderen</dt><dd>[aantal]</dd></div>
+                  <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
+                </dl>
               </div>
-              <dl class="card__specs">
-                <div><dt>Afmetingen</dt><dd>5,5 x 5 x 3,9 m</dd></div>
-                <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
-                <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
-              </dl>
-              <a href="#contact" class="btn btn--full" data-kasteel="Hawaii">Vraag beschikbaarheid</a>
-              <button type="button" class="card__kalender" data-kalender>Bekijk kalender</button>
             </div>
           </article>
-
           <!-- Kaart 3 -->
           <article class="card" data-id="kasteel-3">
             <img class="card__img" style="--foto-pos: 25%" src="Media/springkastelen/eenhoorn-mini.jpg" alt="Eenhoorn mini springkasteel met glijbaan" loading="lazy">
             <div class="card__body">
               <h3 class="card__title">Eenhoorn mini</h3>
-              <div class="card__prices">
-                <span class="price price--day">€95 / dag</span>
-                <span class="price">€145 / weekend</span>
+              <div class="card__info">
+                <div class="card__prices">
+                  <span class="price price--day">€95/dag</span>
+                  <span class="price price--weekend">€145/weekend</span>
+                </div>
+                <dl class="card__specs">
+                  <div><dt>Afmetingen</dt><dd>3,4 x 3 x 2,9 m</dd></div>
+                  <div><dt>Max. aantal kinderen</dt><dd>[aantal]</dd></div>
+                  <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
+                </dl>
               </div>
-              <dl class="card__specs">
-                <div><dt>Afmetingen</dt><dd>3,4 x 3 x 2,9 m</dd></div>
-                <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
-                <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
-              </dl>
-              <a href="#contact" class="btn btn--full" data-kasteel="Eenhoorn mini">Vraag beschikbaarheid</a>
-              <button type="button" class="card__kalender" data-kalender>Bekijk kalender</button>
             </div>
           </article>
-
           <!-- Kaart 4 -->
           <article class="card" data-id="kasteel-4">
             <img class="card__img" style="--foto-pos: 20%" src="Media/springkastelen/dino.jpg" alt="Dino springkasteel met glijbaan" loading="lazy">
             <div class="card__body">
               <h3 class="card__title">Dino</h3>
-              <div class="card__prices">
-                <span class="price price--day">€95 / dag</span>
-                <span class="price">€145 / weekend</span>
+              <div class="card__info">
+                <div class="card__prices">
+                  <span class="price price--day">€95/dag</span>
+                  <span class="price price--weekend">€145/weekend</span>
+                </div>
+                <dl class="card__specs">
+                  <div><dt>Afmetingen</dt><dd>3,4 x 3 x 2,9 m</dd></div>
+                  <div><dt>Max. aantal kinderen</dt><dd>[aantal]</dd></div>
+                  <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
+                </dl>
               </div>
-              <dl class="card__specs">
-                <div><dt>Afmetingen</dt><dd>3,4 x 3 x 2,9 m</dd></div>
-                <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
-                <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
-              </dl>
-              <a href="#contact" class="btn btn--full" data-kasteel="Dino">Vraag beschikbaarheid</a>
-              <button type="button" class="card__kalender" data-kalender>Bekijk kalender</button>
             </div>
           </article>
-
           <!-- Kaart 5 -->
           <article class="card" data-id="kasteel-5">
             <div class="card__img card__img--empty">[foto kasteel 5]</div>
             <div class="card__body">
               <h3 class="card__title">[Kasteel 5]</h3>
-              <div class="card__prices">
-                <span class="price price--day">[prijs] / dag</span>
-                <span class="price">[prijs] / weekend</span>
+              <div class="card__info">
+                <div class="card__prices">
+                  <span class="price price--day">[prijs]/dag</span>
+                  <span class="price price--weekend">[prijs]/weekend</span>
+                </div>
+                <dl class="card__specs">
+                  <div><dt>Afmetingen</dt><dd>[l x b x h]</dd></div>
+                  <div><dt>Max. aantal kinderen</dt><dd>[aantal]</dd></div>
+                  <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
+                </dl>
               </div>
-              <dl class="card__specs">
-                <div><dt>Afmetingen</dt><dd>[l x b x h]</dd></div>
-                <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
-                <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
-              </dl>
-              <a href="#contact" class="btn btn--full" data-kasteel="[Kasteel 5]">Vraag beschikbaarheid</a>
-              <button type="button" class="card__kalender" data-kalender>Bekijk kalender</button>
             </div>
           </article>
-
           <!-- Kaart 6 -->
           <article class="card" data-id="kasteel-6">
             <div class="card__img card__img--empty">[foto kasteel 6]</div>
             <div class="card__body">
               <h3 class="card__title">[Kasteel 6]</h3>
-              <div class="card__prices">
-                <span class="price price--day">[prijs] / dag</span>
-                <span class="price">[prijs] / weekend</span>
+              <div class="card__info">
+                <div class="card__prices">
+                  <span class="price price--day">[prijs]/dag</span>
+                  <span class="price price--weekend">[prijs]/weekend</span>
+                </div>
+                <dl class="card__specs">
+                  <div><dt>Afmetingen</dt><dd>[l x b x h]</dd></div>
+                  <div><dt>Max. aantal kinderen</dt><dd>[aantal]</dd></div>
+                  <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
+                </dl>
               </div>
-              <dl class="card__specs">
-                <div><dt>Afmetingen</dt><dd>[l x b x h]</dd></div>
-                <div><dt>Leeftijd</dt><dd>[leeftijd]</dd></div>
-                <div><dt>Max. kinderen</dt><dd>[aantal]</dd></div>
-              </dl>
-              <a href="#contact" class="btn btn--full" data-kasteel="[Kasteel 6]">Vraag beschikbaarheid</a>
-              <button type="button" class="card__kalender" data-kalender>Bekijk kalender</button>
             </div>
           </article>
-
-        </div>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="contact" id="contact">
-      <div class="container">
-        <div class="contact__card">
-          <div class="contact__info">
-            <h2>Contacteer ons</h2>
-            <p>Interesse in het huren van een springkasteel? Of heb je vragen? Aarzel niet om ons te contacteren.</p>
-            <ul class="contact__list">
-              <li>
-                <span class="icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </span>
-                <a href="mailto:springkastelen.ricardo@hotmail.com">springkastelen.ricardo@hotmail.com</a>
-              </li>
-              <li>
-                <span class="icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                </span>
-                <a href="tel:+32493061094">0493 06 10 94</a>
-              </li>
-              <li>
-                <span class="icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                </span>
-                <span>Lebbeke</span>
-              </li>
-            </ul>
-          </div>
+      <div class="contact__card">
+        <div class="contact__info">
+          <h2>Contacteer ons</h2>
+          <p>Interesse in het huren van een springkasteel? Of heb je vragen? Aarzel niet om ons te contacteren.</p>
+          <ul class="contact__list">
+            <li>
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <a href="mailto:springkastelen.ricardo@hotmail.com">springkastelen.ricardo@hotmail.com</a>
+            </li>
+            <li>
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <a href="tel:+32493061094">0493 06 10 94</a>
+            </li>
+            <li>
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <span>Lebbeke</span>
+            </li>
+          </ul>
+        </div>
 
-          <!-- Formspree: vervang JOUW-FORM-ID door de code uit je Formspree-account -->
-          <form class="form" id="contact-form" action="https://formspree.io/f/mljbnpoz" method="POST">
-            <div class="form__field">
-              <label for="email">E-mail</label>
-              <input type="email" id="email" name="email" placeholder="Naam@voorbeeld.be" required>
-            </div>
-            <div class="form__field">
-              <label for="datum">Datum van je feest <span class="optioneel">(optioneel)</span></label>
-              <input type="date" id="datum" name="datum">
-            </div>
-            <div class="form__field">
-              <label for="kasteel">Welk springkasteel? <span class="optioneel">(optioneel)</span></label>
-              <select id="kasteel" name="springkasteel">
-                <option value="Nog geen idee / algemene vraag" selected>Nog geen idee / algemene vraag</option>
+        <form class="form" id="contact-form" action="https://formspree.io/f/mljbnpoz" method="POST">
+          <div class="form__field">
+            <label for="naam">Naam</label>
+            <input type="text" id="naam" name="naam" placeholder="Je naam" autocomplete="name">
+          </div>
+          <div class="form__field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="naam@voorbeeld.be" autocomplete="email" required>
+          </div>
+          <div class="form__field">
+            <label for="datum">Datum van je feest</label>
+            <input type="date" id="datum" name="datum">
+          </div>
+          <div class="form__field">
+            <label for="kasteel">Welk springkasteel?</label>
+            <select id="kasteel" name="springkasteel">
+              <option value="" selected>Kies een springkasteel</option>
                 <option>Jungle</option>
                 <option>Hawaii</option>
                 <option>Eenhoorn mini</option>
                 <option>Dino</option>
                 <option>[Kasteel 5]</option>
                 <option>[Kasteel 6]</option>
-              </select>
-            </div>
-            <div class="form__field">
-              <label for="bericht">Bericht</label>
-              <textarea id="bericht" name="bericht" rows="4" placeholder="Vertel ons iets meer"></textarea>
-            </div>
-            <button type="submit" class="btn btn--full">Verzenden</button>
-            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
+            </select>
+          </div>
+          <div class="form__field">
+            <label for="bericht">Bericht</label>
+            <textarea id="bericht" name="bericht" placeholder="Vertel ons iets meer over je feest"></textarea>
+          </div>
+          <button type="submit" class="btn btn--full">Reserveer</button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
@@ -258,15 +257,18 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <div class="container footer__inner">
-      <p><strong>&copy; Springkastelen Ricardo</strong></p>
-      <nav class="footer__links">
+    <div class="footer__inner">
+      <nav class="footer__links" aria-label="Footer">
         <a href="#aanbod">Aanbod</a>
         <a href="#contact">Contact</a>
+        <a href="#contact">Reserveer</a>
       </nav>
-      <p>[BTW-nummer]</p>
+      <a href="#top" class="footer__logo" aria-label="Springkastelen Ricardo, naar boven">
+        <img src="Media/logo/360126568_115092344988990_1180618030249334137_n.jpg" alt="" loading="lazy">
+      </a>
+      <p class="footer__copy">&copy; Springkastelen Ricardo</p>
     </div>
-    <p class="footer__credit">Website door <a href="https://www.linkedin.com/in/kasper-daelemans-875b2b1a0/" target="_blank" rel="noopener">Kasper Daelemans</a></p>
+    <a class="footer__credit" href="https://www.linkedin.com/in/kasper-daelemans-875b2b1a0/" target="_blank" rel="noopener">Website door Kasper Daelemans</a>
   </footer>
 
   <!-- Pop-up: kalender per springkasteel -->
