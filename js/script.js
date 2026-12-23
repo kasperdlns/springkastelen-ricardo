@@ -282,6 +282,34 @@ kalCta.addEventListener("click", () => {
   dialoog.close();
 });
 
+// ---------- Foto groot bekijken ----------
+const lightbox = document.querySelector("#lightbox");
+const lightboxImg = lightbox.querySelector(".lightbox__img");
+
+document.querySelectorAll("img.card__img").forEach((img) => {
+  img.tabIndex = 0;
+  img.setAttribute("role", "button");
+  img.setAttribute("aria-label", `${img.alt}, groot bekijken`);
+  const open = () => {
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightbox.showModal();
+  };
+  img.addEventListener("click", open);
+  img.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      open();
+    }
+  });
+});
+
+lightbox.querySelector("[data-sluit]").addEventListener("click", () => lightbox.close());
+// Klik naast de foto sluit de pop-up
+lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox) lightbox.close();
+});
+
 // ---------- Formulier versturen via Formspree ----------
 const form = document.querySelector("#contact-form");
 const status = document.querySelector("#form-status");

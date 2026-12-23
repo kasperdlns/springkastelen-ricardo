@@ -358,6 +358,44 @@ h1, h2, h3 {
 /* Na zoeken: de prijs die niet geldt wordt grijs */
 .card.is-vrij .price:not(.is-actief) strong { color: var(--grijs); }
 
+/* ---------- Foto groot bekijken ---------- */
+img.card__img { cursor: zoom-in; }
+img.card__img:focus-visible { outline: 3px solid var(--groen); outline-offset: 3px; }
+
+.lightbox {
+  max-width: 92vw;
+  max-height: 90vh;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  border: 0;
+}
+.lightbox::backdrop { background: rgba(28, 28, 28, .8); }
+.lightbox__img {
+  display: block;
+  max-width: 92vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  border: var(--rand);
+  border-radius: 16px;
+}
+.lightbox__sluit {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: var(--wit);
+  border: 1.5px solid var(--inkt);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.lightbox__sluit svg { width: 18px; height: 18px; fill: none; stroke: var(--inkt); stroke-width: 3; stroke-linecap: round; }
+
 /* ---------- Pop-up kalender ---------- */
 .kalender {
   width: min(420px, calc(100% - 32px));
