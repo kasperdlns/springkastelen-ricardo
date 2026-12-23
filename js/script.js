@@ -99,7 +99,8 @@ function updateKaarten() {
     kaart.classList.remove("is-vrij", "is-bezet");
     prijzen.forEach((p) => p.classList.remove("is-actief"));
     if (knop) {
-      knop.textContent = "Vraag beschikbaarheid";
+      if (!knop.dataset.tekst) knop.dataset.tekst = knop.textContent;
+      knop.textContent = knop.dataset.tekst;
       knop.removeAttribute("aria-disabled");
       knop.removeAttribute("tabindex");
     }
@@ -113,7 +114,7 @@ function updateKaarten() {
     if (!badge) {
       badge = document.createElement("span");
       badge.className = "card__badge";
-      kaart.prepend(badge);
+      (kaart.querySelector(".card__foto") || kaart).prepend(badge);
     }
     badge.textContent = bezet ? "Bezet" : "✓ Vrij";
     kaart.classList.add(bezet ? "is-bezet" : "is-vrij");

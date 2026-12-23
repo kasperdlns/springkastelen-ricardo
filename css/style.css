@@ -279,25 +279,28 @@ h1, h2, h3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   width: 100%;
+  max-width: 1040px;
 }
 
 .card {
-  position: relative;
   display: flex;
-  gap: 14px;
-  padding: 12px;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
   background: var(--wit);
   border: var(--rand);
-  border-radius: 20px;
+  border-radius: 16px;
 }
 
+.card__title { font-size: 2.25rem; color: #000; overflow-wrap: anywhere; }
+
+.card__foto { position: relative; }
 .card__img {
-  flex: 0 0 40%;
-  min-width: 0;
-  height: 220px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 240 / 267;
   object-fit: cover;
   object-position: center var(--foto-pos, 50%);
-  border: var(--rand);
   border-radius: 16px;
 }
 .card__img--empty {
@@ -310,49 +313,31 @@ h1, h2, h3 {
   background: var(--creme);
 }
 
-.card__body {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-}
-.card__title { font-size: 1.75rem; color: #000; overflow-wrap: anywhere; }
+.card__specs { margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.card__specs div { display: flex; justify-content: space-between; gap: 8px; }
+.card__specs dt { color: var(--grijs); white-space: nowrap; }
+.card__specs dd { margin: 0; text-align: right; white-space: nowrap; }
 
-.card__info { display: flex; flex-direction: column; gap: 12px; }
-
-.card__prices { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.price {
-  padding: 0 12px;
-  font-size: 1rem;
-  white-space: nowrap;
-  color: var(--inkt);
-  background: var(--creme);
-  border: 1.5px solid var(--inkt);
-  border-radius: 40px;
+/* Prijzen: links de dagprijs, rechts de weekendprijs */
+.card__prices { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.price { margin: 0; display: flex; flex-direction: column; color: var(--grijs); }
+.price strong {
+  margin-bottom: -6px;
+  font-family: var(--font-titel);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--groen);
 }
-.price--day { color: var(--wit); background: var(--oranje); }
+.price--day { text-align: left; }
+.price--weekend { text-align: right; }
 
-/* Specs op één regel: labels alleen voor schermlezers, waarden gescheiden door een punt */
-.card__specs { margin: 0; display: flex; flex-wrap: wrap; row-gap: 2px; font-size: .875rem; color: var(--grijs); }
-.card__specs div { display: inline-flex; }
-.card__specs dt {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-.card__specs dd { margin: 0; white-space: nowrap; }
-.card__specs div + div dd::before { content: "\00B7"; margin: 0 6px; }
+.card__btn { min-height: 44px; margin-top: 8px; }
 
 /* ---------- Beschikbaarheid: status op de kaarten ---------- */
 .card__badge {
   position: absolute;
-  top: 28px;
-  left: 28px;
+  top: 10px;
+  left: 10px;
   z-index: 1;
   padding: 4px 14px;
   font-weight: 700;
@@ -366,11 +351,12 @@ h1, h2, h3 {
 .card.is-bezet .card__img,
 .card.is-bezet .card__title,
 .card.is-bezet .card__prices,
-.card.is-bezet .card__specs { opacity: .5; }
+.card.is-bezet .card__specs,
+.card.is-bezet .btn { opacity: .5; }
+.card.is-bezet .btn { pointer-events: none; }
 
-/* Na zoeken licht de gekozen prijs (dag of weekend) oranje op */
-.card.is-vrij .price { color: var(--inkt); background: var(--creme); }
-.card.is-vrij .price.is-actief { color: var(--wit); background: var(--oranje); }
+/* Na zoeken: de prijs die niet geldt wordt grijs */
+.card.is-vrij .price:not(.is-actief) strong { color: var(--grijs); }
 
 /* ---------- Pop-up kalender ---------- */
 .kalender {
@@ -604,10 +590,6 @@ h1, h2, h3 {
    ========================================= */
 
 /* Kleinere laptop: 2 kaarten naast elkaar */
-@media (max-width: 1300px) {
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 @media (max-width: 1100px) {
   :root { --sectie: 80px; }
   .hero {
@@ -624,7 +606,7 @@ h1, h2, h3 {
 
 @media (max-width: 900px) {
   :root { --marge: 24px; }
-  .cards { grid-template-columns: 1fr; max-width: 560px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
   .header__logo img { height: 48px; }
   .header__inner { padding: 8px 16px; }
 
@@ -685,15 +667,12 @@ h1, h2, h3 {
   .toggle__btn { flex: 1; }
   .filter__datum input { width: 100%; }
   .filter__zoek { width: 100%; }
-  .card__badge { top: 22px; left: 22px; }
   .kalender { padding: 20px; border-radius: 24px; }
 
-  /* Kaart op gsm: foto boven, info eronder */
-  .card { flex-direction: column; gap: 12px; padding: 12px; }
-  .card__img { flex: none; width: 100%; height: auto; aspect-ratio: 4 / 3; }
-  .card__body { gap: 12px; }
-  .card__title { font-size: 1.5rem; }
-  .card__prices { flex-direction: row; flex-wrap: wrap; }
+  /* Kaarten op gsm: één kolom */
+  .cards { grid-template-columns: 1fr; max-width: 400px; }
+  .card__title { font-size: 1.75rem; }
+  .card__img { aspect-ratio: 4 / 3; }
 
   .contact__card { padding: 24px 16px; gap: 24px; }
   .contact__info h2 { font-size: 1.5rem; }
