@@ -279,26 +279,26 @@ h1, h2, h3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   width: 100%;
-  max-width: 1040px;
+  max-width: 960px;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
+  gap: 6px;
+  padding: 14px;
   background: var(--wit);
   border: var(--rand);
   border-radius: 16px;
 }
 
-.card__title { font-size: 2.25rem; color: #000; overflow-wrap: anywhere; }
+.card__title { font-size: 1.75rem; color: #000; overflow-wrap: anywhere; }
 
 .card__foto { position: relative; }
 .card__img {
   width: 100%;
   height: auto;
-  aspect-ratio: 240 / 267;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center var(--foto-pos, 50%);
   border-radius: 16px;
@@ -313,13 +313,13 @@ h1, h2, h3 {
   background: var(--creme);
 }
 
-.card__specs { margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.card__specs { margin: 6px 0 0; display: flex; flex-direction: column; gap: 4px; font-size: .9375rem; }
 .card__specs div { display: flex; justify-content: space-between; gap: 8px; }
 .card__specs dt { color: var(--grijs); white-space: nowrap; }
 .card__specs dd { margin: 0; text-align: right; white-space: nowrap; }
 
 /* Prijzen: links de dagprijs, rechts de weekendprijs */
-.card__prices { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.card__prices { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; }
 .price { margin: 0; display: flex; flex-direction: column; color: var(--grijs); }
 .price strong {
   margin-bottom: -6px;
@@ -670,8 +670,7 @@ h1, h2, h3 {
 
   /* Kaarten op gsm: één kolom */
   .cards { grid-template-columns: 1fr; max-width: 400px; }
-  .card__title { font-size: 1.75rem; }
-  .card__img { aspect-ratio: 4 / 3; }
+  .card__title { font-size: 1.5rem; }
 
   .contact__card { padding: 24px 16px; gap: 24px; }
   .contact__info h2 { font-size: 1.5rem; }
