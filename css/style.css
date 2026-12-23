@@ -443,7 +443,6 @@ h1, h2, h3 {
   background: var(--creme);
   border: var(--rand);
   border-radius: 32px;
-  box-shadow: 0 5px 0 var(--inkt);
 }
 
 .contact__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
