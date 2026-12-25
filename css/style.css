@@ -481,6 +481,53 @@ img.card__img:focus-visible { outline: 3px solid var(--groen); outline-offset: 3
 .vakje--gekozen { background: var(--geel); border: 1.5px solid var(--inkt); }
 
 /* ---------- Contact ---------- */
+/* ---------- Veelgestelde vragen ---------- */
+.faq {
+  max-width: 784px;
+  margin: var(--sectie) auto 0;
+  padding: 0 var(--marge);
+  box-sizing: content-box;
+}
+.faq__lijst {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 32px;
+}
+.faq__item {
+  background: var(--creme);
+  border: var(--rand);
+  border-radius: 8px;
+}
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 8px 10px 8px 16px;
+  box-sizing: border-box;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after {
+  content: "";
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--inkt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 18px no-repeat;
+  transition: transform .2s, background-color .2s;
+}
+.faq__item[open] summary::after {
+  background-color: var(--oranje);
+  transform: rotate(180deg);
+}
+.faq__item summary:focus-visible { outline: 3px solid var(--oranje); outline-offset: 2px; border-radius: 6px; }
+.faq__item p { margin: 0; padding: 0 16px 14px; }
+
 .contact {
   max-width: 1040px;
   margin: var(--sectie) auto 0;
