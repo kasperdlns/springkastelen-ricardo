@@ -213,7 +213,7 @@ h1, h2, h3 {
   border: var(--rand);
   border-radius: 16px;
 }
-.filter__title { margin: 0; font-family: var(--font-titel); font-weight: 400; font-size: 1.5rem; }
+.filter__title { margin: 0; font-family: var(--font-titel); font-weight: 400; font-size: 1rem; }
 
 .toggle {
   display: inline-flex;
@@ -763,7 +763,7 @@ img.card__img:focus-visible { outline: 3px solid var(--groen); outline-offset: 3
   .section-title h2 { font-size: 1.75rem; }
 
   .filter { flex-direction: column; align-items: stretch; gap: 12px; padding: 16px; }
-  .filter__title { font-size: 1.25rem; text-align: center; }
+  .filter__title { text-align: center; }
   .toggle__btn { flex: 1; }
   .filter__datumblok { flex-direction: column; align-items: stretch; gap: 4px; }
   .filter__wis { align-self: flex-end; }
