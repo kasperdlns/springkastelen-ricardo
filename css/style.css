@@ -207,13 +207,15 @@ h1, h2, h3 {
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 12px 32px;
-  padding: 8px 24px;
+  gap: 8px 32px;
+  max-width: 780px;
+  box-sizing: border-box;
+  padding: 8px 24px 12px;
   background: var(--creme);
   border: var(--rand);
   border-radius: 16px;
 }
-.filter__title { margin: 0; font-family: var(--font-titel); font-weight: 400; font-size: 1rem; }
+.filter__title { flex-basis: 100%; margin: 0; font-weight: 700; font-size: 1rem; text-align: center; }
 
 .toggle {
   display: inline-flex;
