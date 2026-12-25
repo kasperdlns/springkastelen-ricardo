@@ -282,6 +282,12 @@ kalCta.addEventListener("click", () => {
   dialoog.close();
 });
 
+// ---------- Agenda-data binnen: kaarten en kalender bijwerken ----------
+document.addEventListener("bezet-geladen", () => {
+  if (gekozenDatum) updateKaarten();
+  if (document.querySelector("#kalender").open) tekenKalender();
+});
+
 // ---------- Foto groot bekijken ----------
 const lightbox = document.querySelector("#lightbox");
 const lightboxImg = lightbox.querySelector(".lightbox__img");
