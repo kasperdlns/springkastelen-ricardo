@@ -271,7 +271,7 @@ h1, h2, h3 {
 }
 .filter__wis:hover { color: var(--oranje); }
 .filter__wis[hidden] { display: none; }
-.filter__zoek { min-height: 32px; padding: 0 8px; }
+.filter__zoek { min-width: 120px; min-height: 32px; padding: 0 8px; font-size: 1rem; }
 
 .filter__info { flex-basis: 100%; margin: 0; font-weight: 700; text-align: center; }
 .filter__info:empty { display: none; }
