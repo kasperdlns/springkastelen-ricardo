@@ -133,6 +133,13 @@ function updateKaarten() {
     }
   });
 
+  // Vrije kastelen eerst, bezette achteraan (zonder datum: originele volgorde)
+  const lijst = kaarten[0].parentElement;
+  const gesorteerd = [...kaarten].sort(
+    (a, b) => a.classList.contains("is-bezet") - b.classList.contains("is-bezet")
+  );
+  gesorteerd.forEach((kaart) => lijst.append(kaart));
+
   filterWis.hidden = !gekozenDatum;
   if (!dagen.length) {
     filterInfo.textContent = "";
