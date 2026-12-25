@@ -227,9 +227,9 @@ h1, h2, h3 {
 .toggle__btn {
   height: 32px;
   padding: 0 20px;
-  font-family: var(--font-titel);
-  font-weight: 400;
-  font-size: 1.125rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1rem;
   color: var(--inkt);
   background: none;
   border: 0;
