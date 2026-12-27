@@ -726,7 +726,7 @@ img.card__img:focus-visible { outline: 3px solid var(--groen); outline-offset: 3
   padding: 7px 8px 7px 14px;
   white-space: nowrap;
   color: var(--grijs);
-  background: var(--wit);
+  background: var(--creme);
   border: 1.5px solid var(--grijs);
   border-radius: 999px;
   transition: color .15s, border-color .15s;
