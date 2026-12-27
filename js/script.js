@@ -2,6 +2,11 @@
 // Springkastelen Ricardo
 // =========================================
 
+// Safari (Mac, iPhone, iPad) herkennen: daar toont het datumveld geen eigen kalendericoon
+if (/AppleWebKit/.test(navigator.userAgent) && !/Chrome\//.test(navigator.userAgent)) {
+  document.documentElement.classList.add("is-webkit");
+}
+
 // ---------- Hamburgermenu (gsm/tablet) ----------
 const toggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector("#nav");

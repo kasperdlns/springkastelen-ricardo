@@ -246,9 +246,9 @@ h1, h2, h3 {
   display: block;
   box-sizing: border-box;
   width: 222px;
-  height: 32px;
-  padding: 0 18px;
+  padding: 5px 18px;
   font: inherit;
+  line-height: 20px;
   text-align: left;
   -webkit-appearance: none;
   appearance: none;
@@ -262,17 +262,22 @@ h1, h2, h3 {
 .filter__datum input::-webkit-calendar-picker-indicator {
   width: 20px;
   height: 20px;
+  padding: 0;
+  margin: 0;
   cursor: pointer;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none' stroke='%231C1C1C' stroke-width='1.66667'%3E%3Cpath d='M4.16667 3.33337H15.8333C16.7538 3.33337 17.5 4.07957 17.5 5.00004V16.6667C17.5 17.5872 16.7538 18.3334 15.8333 18.3334H4.16667C3.24619 18.3334 2.5 17.5872 2.5 16.6667V5.00004C2.5 4.07957 3.24619 3.33337 4.16667 3.33337Z'/%3E%3Cpath d='M13.3333 1.66663V4.99996M6.66667 1.66663V4.99996M2.5 8.33329H17.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 20px no-repeat;
 }
 
-/* iPhone/iPad: geen kalendericoon en een leeg veld, dus zelf toevoegen */
+/* Safari (Mac en iPhone): datum netjes in het midden, en zelf een kalendericoon */
 .filter__datum input::-webkit-date-and-time-value { text-align: left; margin: 0; }
-@supports (-webkit-touch-callout: none) {
-  .filter__datum input {
+.filter__datum input::-webkit-datetime-edit,
+.filter__datum input::-webkit-datetime-edit-fields-wrapper { padding: 0; line-height: 20px; }
+.is-webkit .filter__datum input {
     padding-right: 48px;
     background: var(--wit) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none' stroke='%231C1C1C' stroke-width='1.66667'%3E%3Cpath d='M4.16667 3.33337H15.8333C16.7538 3.33337 17.5 4.07957 17.5 5.00004V16.6667C17.5 17.5872 16.7538 18.3334 15.8333 18.3334H4.16667C3.24619 18.3334 2.5 17.5872 2.5 16.6667V5.00004C2.5 4.07957 3.24619 3.33337 4.16667 3.33337Z'/%3E%3Cpath d='M13.3333 1.66663V4.99996M6.66667 1.66663V4.99996M2.5 8.33329H17.5' stroke-linecap='round'/%3E%3C/svg%3E") right 18px center / 20px no-repeat;
-  }
+}
+/* iPhone/iPad: een leeg datumveld toont niets, dus een eigen placeholder */
+@supports (-webkit-touch-callout: none) {
   .filter__datum.is-leeg::after {
     content: "Kies een datum";
     position: absolute;
@@ -331,7 +336,7 @@ h1, h2, h3 {
   .aanbod__inhoud .filter__title { text-align: left; }
   .aanbod__inhoud .toggle__btn { flex: 1; height: 40px; }
   .aanbod__inhoud .filter__datumblok { flex-direction: column; align-items: stretch; gap: 6px; }
-  .aanbod__inhoud .filter__datum input { width: 100%; height: 44px; }
+  .aanbod__inhoud .filter__datum input { width: 100%; padding-top: 11px; padding-bottom: 11px; }
   .aanbod__inhoud .filter__wis { align-self: flex-end; }
   .aanbod__inhoud .filter__zoek { width: 100%; min-height: 44px; }
   .aanbod__inhoud .filter__info { text-align: left; }
@@ -832,7 +837,7 @@ img.card__img:focus-visible { outline: 3px solid var(--groen); outline-offset: 3
   .filter__datumblok { flex-direction: column; align-items: stretch; gap: 4px; }
   .filter__wis { align-self: flex-end; }
   .toggle__btn { height: 40px; }
-  .filter__datum input { width: 100%; height: 44px; }
+  .filter__datum input { width: 100%; padding-top: 11px; padding-bottom: 11px; }
   .filter__zoek { width: 100%; min-height: 44px; }
   .card__btn { min-height: 44px; }
   .kalender { padding: 20px; border-radius: 24px; }
