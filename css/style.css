@@ -301,6 +301,42 @@ h1, h2, h3 {
 .filter__info:empty { display: none; }
 
 /* ---------- Kaarten ---------- */
+/* Zoekblok en kaarten: op brede schermen staat het zoekblok rechts */
+.aanbod__inhoud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+@media (min-width: 1101px) {
+  .aanbod__inhoud {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: start;
+    max-width: 1240px;
+  }
+  .aanbod__inhoud .cards { grid-column: 1; grid-row: 1; max-width: none; }
+  .aanbod__inhoud .filter {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 120px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    max-width: none;
+    padding: 20px 24px 24px;
+  }
+  .aanbod__inhoud .filter__title { text-align: left; }
+  .aanbod__inhoud .toggle__btn { flex: 1; height: 40px; }
+  .aanbod__inhoud .filter__datumblok { flex-direction: column; align-items: stretch; gap: 6px; }
+  .aanbod__inhoud .filter__datum input { width: 100%; height: 44px; }
+  .aanbod__inhoud .filter__wis { align-self: flex-end; }
+  .aanbod__inhoud .filter__zoek { width: 100%; min-height: 44px; }
+  .aanbod__inhoud .filter__info { text-align: left; }
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
