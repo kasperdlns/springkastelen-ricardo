@@ -429,19 +429,22 @@ h1, h2, h3 {
 .card__btn { min-height: 36px; margin-top: 8px; padding: 4px 8px; font-size: 1rem; }
 
 /* ---------- Beschikbaarheid: status op de kaarten ---------- */
+/* Vrij/bezet-icoon rechtsboven, zelfde als in de samenvatting */
+.card { position: relative; }
+.card:has(.card__badge) .card__title { padding-right: 40px; }
 .card__badge {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 1;
-  padding: 4px 14px;
-  font-weight: 700;
-  color: var(--wit);
-  background: var(--groen);
-  border: 1.5px solid var(--creme);
-  border-radius: 999px;
+  top: 20px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--groen) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 18px no-repeat;
 }
-.card.is-bezet .card__badge { background: var(--inkt); }
+.card.is-bezet .card__badge {
+  background: var(--grijs) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center / 15px no-repeat;
+  opacity: .55;
+}
 
 .card.is-bezet .card__img,
 .card.is-bezet .card__title,

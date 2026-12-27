@@ -120,9 +120,10 @@ function updateKaarten() {
     if (!badge) {
       badge = document.createElement("span");
       badge.className = "card__badge";
-      (kaart.querySelector(".card__foto") || kaart).prepend(badge);
+      badge.setAttribute("role", "img");
+      kaart.append(badge);
     }
-    badge.textContent = bezet ? "Bezet" : "✓ Vrij";
+    badge.setAttribute("aria-label", bezet ? "Bezet" : "Vrij");
     kaart.classList.add(bezet ? "is-bezet" : "is-vrij");
 
     if (bezet) {
