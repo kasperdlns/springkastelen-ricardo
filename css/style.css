@@ -820,7 +820,27 @@ img.card__img:focus-visible { outline: 3px solid var(--groen); outline-offset: 3
   mix-blend-mode: multiply;
 }
 
-.footer__copy { width: 200px; margin: 0; font-weight: 700; }
+.footer__rechts { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; width: 200px; }
+.footer__copy { margin: 0; font-weight: 700; }
+
+/* Social media */
+.footer__social { display: flex; gap: 10px; }
+.footer__social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--inkt);
+  background: var(--wit);
+  border: var(--rand);
+  border-radius: 50%;
+  transition: color .15s, background-color .15s;
+}
+.footer__social svg { width: 20px; height: 20px; fill: currentColor; }
+.footer__social svg.ig { fill: none; stroke: currentColor; stroke-width: 2; }
+.footer__social svg .ig__dot { fill: currentColor; stroke: none; }
+.footer__social a:focus-visible { outline: 3px solid var(--groen); outline-offset: 2px; }
+@media (hover: hover) { .footer__social a:hover { color: var(--wit); background: var(--oranje); } }
 
 .footer__credit { color: #000; text-align: center; text-underline-offset: 3px; }
 .footer__credit:hover { color: var(--oranje); }
@@ -925,7 +945,7 @@ img.card__img:focus-visible { outline: 3px solid var(--groen); outline-offset: 3
   .footer { border-width: 2px; padding: 16px; }
   .footer__inner { flex-direction: column; align-items: center; text-align: center; }
   .footer__links { width: auto; align-items: center; }
-  .footer__copy { width: auto; }
+  .footer__rechts { width: auto; align-items: center; }
 }
 
 /* Heel smalle gsm's: springkastelen onder elkaar */
