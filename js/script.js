@@ -27,7 +27,21 @@ nav.querySelectorAll("a").forEach((link) => {
 });
 
 // ---------- Kaartknop vult het juiste kasteel in ----------
-const select = document.querySelector("#kasteel");
+const kastelenVakjes = document.querySelectorAll(".kies input");
+const kastelenWaarde = document.querySelector("#kastelen-waarde");
+
+// Gekozen kastelen samen in één veld, zo staan ze netjes in de mail
+function updateKastelen() {
+  kastelenWaarde.value = [...kastelenVakjes].filter((v) => v.checked).map((v) => v.value).join(", ");
+}
+kastelenVakjes.forEach((v) => v.addEventListener("change", updateKastelen));
+
+function kiesKasteel(naam) {
+  kastelenVakjes.forEach((v) => {
+    if (v.value === naam) v.checked = true;
+  });
+  updateKastelen();
+}
 const formDatum = document.querySelector("#datum");
 
 document.querySelectorAll(".card [data-kasteel]").forEach((btn) => {
@@ -36,7 +50,7 @@ document.querySelectorAll(".card [data-kasteel]").forEach((btn) => {
       e.preventDefault();
       return;
     }
-    select.value = btn.dataset.kasteel;
+    kiesKasteel(btn.dataset.kasteel);
     if (gekozenDatum) formDatum.value = gekozenDatum;
   });
 });
@@ -317,7 +331,7 @@ dialoog.addEventListener("click", (e) => {
 
 // Knop in de pop-up: kasteel + datum invullen in het formulier
 kalCta.addEventListener("click", () => {
-  select.value = kalNaam;
+  kiesKasteel(kalNaam);
   if (kalGekozen) formDatum.value = kalGekozen;
   dialoog.close();
 });

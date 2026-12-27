@@ -249,18 +249,18 @@
             <label for="datum">Datum van je feest</label>
             <input type="date" id="datum" name="datum">
           </div>
-          <div class="form__field">
-            <label for="kasteel">Welk springkasteel?</label>
-            <select id="kasteel" name="springkasteel">
-              <option value="" selected>Kies een springkasteel</option>
-                <option>Jungle</option>
-                <option>Hawaii</option>
-                <option>Eenhoorn mini</option>
-                <option>Dino</option>
-                <option>Eenhoorn maxi</option>
-                <option>Flamingo</option>
-            </select>
-          </div>
+          <fieldset class="form__field form__kastelen">
+            <legend>Welke springkastelen?</legend>
+            <div class="kies__lijst">
+              <label class="kies"><input type="checkbox" value="Jungle"><span>Jungle</span></label>
+              <label class="kies"><input type="checkbox" value="Hawaii"><span>Hawaii</span></label>
+              <label class="kies"><input type="checkbox" value="Eenhoorn mini"><span>Eenhoorn mini</span></label>
+              <label class="kies"><input type="checkbox" value="Dino"><span>Dino</span></label>
+              <label class="kies"><input type="checkbox" value="Eenhoorn maxi"><span>Eenhoorn maxi</span></label>
+              <label class="kies"><input type="checkbox" value="Flamingo"><span>Flamingo</span></label>
+            </div>
+            <input type="hidden" name="springkastelen" id="kastelen-waarde">
+          </fieldset>
           <div class="form__field">
             <label for="bericht">Bericht</label>
             <textarea id="bericht" name="bericht" placeholder="Vertel ons iets meer over je feest"></textarea>
