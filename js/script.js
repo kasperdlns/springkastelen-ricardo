@@ -305,6 +305,45 @@ document.addEventListener("bezet-geladen", () => {
   if (document.querySelector("#kalender").open) tekenKalender();
 });
 
+// ---------- Veelgestelde vragen: één tegelijk open, met animatie ----------
+const faqItems = document.querySelectorAll(".faq__item");
+const rustig = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function faqAnimeer(item, open) {
+  const summary = item.querySelector("summary");
+  item.classList.toggle("is-open", open);
+  if (item.animatie) item.animatie.cancel();
+  const dicht = `${summary.offsetHeight + 2 * item.clientTop}px`; // hoogte met rand
+  if (open) item.open = true;
+  const volledig = `${item.offsetHeight}px`;
+  if (rustig.matches) {
+    item.open = open;
+    return;
+  }
+  item.animatie = item.animate(
+    { height: open ? [dicht, volledig] : [volledig, dicht] },
+    { duration: 250, easing: "ease-out" }
+  );
+  item.animatie.onfinish = () => {
+    item.animatie = null;
+    if (!open) item.open = false;
+  };
+}
+
+faqItems.forEach((item) => {
+  item.querySelector("summary").addEventListener("click", (e) => {
+    e.preventDefault();
+    if (item.classList.contains("is-open")) {
+      faqAnimeer(item, false);
+      return;
+    }
+    faqItems.forEach((ander) => {
+      if (ander !== item && ander.classList.contains("is-open")) faqAnimeer(ander, false);
+    });
+    faqAnimeer(item, true);
+  });
+});
+
 // ---------- Foto groot bekijken ----------
 const lightbox = document.querySelector("#lightbox");
 const lightboxImg = lightbox.querySelector(".lightbox__img");

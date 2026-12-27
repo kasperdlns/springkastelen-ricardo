@@ -522,6 +522,7 @@ img.card__img:focus-visible { outline: 3px solid var(--groen); outline-offset: 3
   margin-top: 32px;
 }
 .faq__item {
+  overflow: hidden;
   background: var(--creme);
   border: var(--rand);
   border-radius: 8px;
@@ -548,7 +549,7 @@ img.card__img:focus-visible { outline: 3px solid var(--groen); outline-offset: 3
   background: var(--inkt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / 18px no-repeat;
   transition: transform .2s, background-color .2s;
 }
-.faq__item[open] summary::after {
+.faq__item.is-open summary::after {
   background-color: var(--oranje);
   transform: rotate(180deg);
 }
