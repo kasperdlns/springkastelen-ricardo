@@ -314,7 +314,7 @@ h1, h2, h3 {
   gap: 8px;
   padding: 6px 8px 6px 16px;
   color: var(--grijs);
-  background: #E8E8E8;
+  background: var(--wit);
   border: 1.5px solid var(--grijs);
   border-radius: 999px;
 }
