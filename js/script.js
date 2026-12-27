@@ -163,6 +163,15 @@ function zoek() {
 }
 
 filterZoek.addEventListener("click", zoek);
+
+// Lege datum herkennen (voor de placeholder op iPhone)
+const datumLabel = filterDatum.closest(".filter__datum");
+function checkLeeg() {
+  datumLabel.classList.toggle("is-leeg", !filterDatum.value);
+}
+checkLeeg();
+filterDatum.addEventListener("input", checkLeeg);
+filterDatum.addEventListener("change", checkLeeg);
 filterDatum.addEventListener("keydown", (e) => {
   if (e.key === "Enter") zoek();
 });
@@ -182,6 +191,7 @@ toggleBtns.forEach((btn) => {
 filterWis.addEventListener("click", () => {
   gekozenDatum = "";
   filterDatum.value = "";
+  checkLeeg();
   updateKaarten();
   filterDatum.focus();
 });
