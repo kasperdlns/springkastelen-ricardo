@@ -305,6 +305,32 @@ h1, h2, h3 {
 .filter__info { flex-basis: 100%; margin: 0; font-weight: 700; text-align: center; }
 .filter__info:empty { display: none; }
 
+/* Samenvatting per springkasteel (alleen in de zijbalk op brede schermen) */
+.filter__lijst { display: none; }
+.filter__lijst li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 16px;
+  color: var(--grijs);
+  background: #E8E8E8;
+  border: 1.5px solid var(--grijs);
+  border-radius: 999px;
+}
+.filter__lijst li::after {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--groen) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.filter__lijst li.is-bezet { opacity: .55; }
+.filter__lijst li.is-bezet::after {
+  background: var(--grijs) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
 /* ---------- Kaarten ---------- */
 /* Zoekblok en kaarten: op brede schermen staat het zoekblok links */
 .aanbod__inhoud {
@@ -340,6 +366,7 @@ h1, h2, h3 {
   .aanbod__inhoud .filter__wis { align-self: flex-end; }
   .aanbod__inhoud .filter__zoek { width: 100%; min-height: 44px; }
   .aanbod__inhoud .filter__info { text-align: left; }
+  .aanbod__inhoud .filter__lijst:not(:empty) { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
 }
 
 .cards {

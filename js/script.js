@@ -72,6 +72,7 @@ function weekendVan(iso) {
 const filterDatum = document.querySelector("#filter-datum");
 const filterWis = document.querySelector("#filter-wis");
 const filterInfo = document.querySelector("#filter-info");
+const filterLijst = document.querySelector("#filter-lijst");
 const toggleBtns = document.querySelectorAll(".toggle__btn");
 const kaarten = document.querySelectorAll(".card[data-id]");
 
@@ -144,6 +145,22 @@ function updateKaarten() {
     (a, b) => a.classList.contains("is-bezet") - b.classList.contains("is-bezet")
   );
   gesorteerd.forEach((kaart) => lijst.append(kaart));
+
+  // Samenvatting in het zoekblok: per kasteel vrij of bezet
+  filterLijst.replaceChildren();
+  if (dagen.length) {
+    gesorteerd.forEach((kaart) => {
+      const bezet = kaart.classList.contains("is-bezet");
+      const li = document.createElement("li");
+      li.className = bezet ? "is-bezet" : "is-vrij";
+      li.textContent = kaart.querySelector(".card__title").textContent;
+      const status = document.createElement("span");
+      status.className = "sr-only";
+      status.textContent = bezet ? ", bezet" : ", vrij";
+      li.append(status);
+      filterLijst.append(li);
+    });
+  }
 
   filterWis.hidden = !gekozenDatum;
   if (!dagen.length) {
