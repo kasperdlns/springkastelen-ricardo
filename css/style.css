@@ -820,7 +820,8 @@ img.card__img:focus-visible { outline: 3px solid var(--groen); outline-offset: 3
   mix-blend-mode: multiply;
 }
 
-.footer__rechts { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; width: 200px; }
+.footer__rechts { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; align-self: stretch; gap: 12px; width: 200px; }
+.footer__copy { padding-bottom: 4px; }
 .footer__copy { margin: 0; font-weight: 700; }
 
 /* Social media */
